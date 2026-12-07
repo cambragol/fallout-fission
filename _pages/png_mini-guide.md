@@ -19,7 +19,7 @@ Your existing mod folder: `mods/mod_mytown.dat/`. (a folder for development, com
 You will work with **two kinds of files**:
 
 - `data/art/<category>/<name>.png` - your PNG art (indexed, 8-bit, ≤256 colors)
-- `data/art/<category>/<category>_mytown.lst` - optional mod list that declares new assets or remaps vanilla slots
+- `mod_mytown.dat/art/<category>/<category>_mytown.lst` - optional mod list that declares new assets or remaps vanilla slots
 
 You do **not** need an FRM to add a new asset. For drop-in replacements, FISSION finds sibling `.frm` files automatically and uses them for metadata inheritance.
 
