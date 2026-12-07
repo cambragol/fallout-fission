@@ -292,7 +292,7 @@ No `.lst` change, no proto edit, no FID change. Marcus's idle is recolored; all 
 | Artifact | Location |
 |----------|----------|
 | Mod `.lst` file | `<mod>/art/<category>/<category>_<mod>.lst` |
-| Vanilla `.lst` (game) | `<game>/art/<category>/<category>.lst` |
+| Vanilla `.lst` (in .dat) | `<game>/art/<category>/<category>.lst` |
 | PNG asset (all categories) | `<mod>/data/art/<category>/<name>.png` |
 | PNG override of vanilla critter | `<mod>/data/art/critters/<base><anim><weapon>.png` |
 | PNG override of vanilla head | `<mod>/data/art/heads/<base><c1><c2>.png` |
