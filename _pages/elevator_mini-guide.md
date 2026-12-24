@@ -51,11 +51,11 @@ Name=My Town Elevator
 BackgroundFrm=148
 PanelFrm=-1
 LevelCount=2
-Level1Label=1
+Level1Key=1
 Level1Map=MYTOWN_MAP
 Level1Elevation=0
 Level1Tile=12345
-Level2Label=2
+Level2Key=2
 Level2Map=MYTOWN_MAP
 Level2Elevation=1
 Level2Tile=23456
@@ -70,7 +70,7 @@ Each setting means:
 | `BackgroundFrm` | Interface artwork ID for the main elevator screen. |
 | `PanelFrm` | Interface artwork ID for the button-panel overlay. Use `-1` for no separate panel. |
 | `LevelCount` | Number of destinations in this elevator. The normal selector supports up to four. |
-| `LevelXLabel` | The label shown/used for that destination, such as `1`, `2`, or `G`. |
+| `LevelXKey` | The Key shown/used for that destination, such as `1`, `2`, or `G`. |
 | `LevelXMap` | The map's `lookup_name`, as defined in the map list. |
 | `LevelXElevation` | Which elevation of that map to use. |
 | `LevelXTile` | The arrival tile on that map. |
@@ -108,11 +108,11 @@ Name=My Replacement Elevator
 BackgroundFrm=148
 PanelFrm=-1
 LevelCount=2
-Level1Label=1
+Level1Key=1
 Level1Map=MYTOWN_MAP
 Level1Elevation=0
 Level1Tile=12345
-Level2Label=2
+Level2Key=2
 Level2Map=MYTOWN_MAP
 Level2Elevation=1
 Level2Tile=23456
@@ -138,17 +138,17 @@ Name=My Secret Lift
 BackgroundFrm=148
 PanelFrm=-1
 LevelCount=2
-Level1Label=B
+Level1Key=B
 Level1Map=MYTOWN_MAP
 Level1Elevation=0
 Level1Tile=12345
-Level2Label=G
+Level2Key=G
 Level2Map=MYTOWN_MAP
 Level2Elevation=1
 Level2Tile=23456
 ```
 
-A new elevator must have a complete definition: `Name`, `BackgroundFrm`, `PanelFrm`, `LevelCount`, and the label, map, elevation, and tile for each destination.
+A new elevator must have a complete definition: `Name`, `BackgroundFrm`, `PanelFrm`, `LevelCount`, and the Key, map, elevation, and tile for each destination.
 
 FISSION creates a stable ID for the new elevator using your mod's internal name and the numeric section name. You do not need to choose an ID yourself.
 
@@ -164,11 +164,11 @@ Name=My First New Elevator
 BackgroundFrm=148
 PanelFrm=-1
 LevelCount=2
-Level1Label=1
+Level1Key=1
 Level1Map=MYTOWN_MAP
 Level1Elevation=0
 Level1Tile=12345
-Level2Label=2
+Level2Key=2
 Level2Map=MYTOWN_MAP
 Level2Elevation=1
 Level2Tile=23456
@@ -178,11 +178,11 @@ Name=My Second New Elevator
 BackgroundFrm=148
 PanelFrm=-1
 LevelCount=2
-Level1Label=G
+Level1Key=G
 Level1Map=MYTOWN_MAP
 Level1Elevation=0
 Level1Tile=13579
-Level2Label=1
+Level2Key=1
 Level2Map=MYTOWN_MAP
 Level2Elevation=1
 Level2Tile=24680
@@ -320,7 +320,7 @@ The legacy parser continues to support the original elevator settings, including
 - `MainFrm` and `ButtonsFrm` for the elevator background and panel.
 - `ButtonCount` for legacy custom elevator entries.
 - `ID1` through `ID4`, `Elevation1` through `Elevation4`, and `Tile1` through `Tile4` for destinations.
-- `Image` for reusing another elevator's appearance, floor count, and floor labels.
+- `Image` for reusing another elevator's appearance, floor count, and floor Keys.
 - `GaugeAdjust1...` and `GaugeAdjust2...` for the two legacy gauge adjustment rules.
 
 A legacy gauge rule can use a minimum elevation, a maximum elevation, and an adjustment amount. The minimum and maximum are optional; the amount is the value added to the gauge elevation when the rule matches.
@@ -388,7 +388,7 @@ A single file can mix new elevators and overrides. For example, you can use `[00
 | Elevator opens with the generic background | No valid custom background is assigned for that button count. Check the ID in `art_list.txt` and make sure the interface artwork file is available. |
 | Panel does not appear | Check `PanelFrmXButtons`. Use a valid interface artwork ID, or `-1` for no panel. |
 | Elevator is found, but the wrong shaft is selected or no connection is made | Check that the elevator scenery is positioned consistently between elevations. Ambiguous or distant matches are rejected. |
-| Explicit elevator does not load | Check that the section is numeric, `LevelCount` is valid, and every destination in the new definition has a label, map lookup name, elevation, and tile. |
+| Explicit elevator does not load | Check that the section is numeric, `LevelCount` is valid, and every destination in the new definition has a Key, map lookup name, elevation, and tile. |
 | Existing elevator does not change | Check that the mod section includes the correct `LegacyId`, and that the mod file uses the correct internal-name suffix. |
 | Gauge starts at the original position | Check that `GaugePositionForLevelN` is in a section with the correct `LegacyId`, and that `N` matches the floor's position in that elevator definition. |
 | Old sfall gauge adjustment is not applied | Check that the setting is in the configured legacy `elevator.ini`, not in `elevators.txt` or the new mod `.cfg` file. |
